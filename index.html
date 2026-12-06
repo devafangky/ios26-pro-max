@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080d20">
+<meta name="description" content="iOS 26 PRO MAX Simulator by Deva Fangky">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>iOS 26 PRO MAX — Deva Fangky</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#fff;background:#050816;overflow:hidden}
+#wallpaper{position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 75% 25%,#ff8bcb 0,transparent 35%),radial-gradient(circle at 20% 75%,#5868ed 0,transparent 40%),linear-gradient(145deg,#101b48,#080d20);background-size:cover;background-position:center}
+#app{height:100dvh;padding:12px;position:relative}.status{height:27px;display:flex;justify-content:space-between;padding:3px 12px;font-size:13px;font-weight:bold}
+.island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:112px;height:32px;background:#000;border-radius:30px;z-index:10;display:flex;align-items:center;justify-content:center;font-size:11px}
+.lock{text-align:center;padding-top:65px}.date{font-size:17px;opacity:.9}.clock{font-size:76px;font-weight:200;letter-spacing:-4px}
+.unlock{margin-top:40px;border:1px solid #ffffff55;background:#ffffff22;color:white;padding:13px 30px;border-radius:30px;font-size:15px;backdrop-filter:blur(15px)}
+#home{display:none;padding-top:18px}.welcome{font-size:23px;font-weight:bold;margin:15px 8px}
+.widget{background:#ffffff22;border:1px solid #ffffff30;border-radius:22px;padding:17px;margin:14px 3px;backdrop-filter:blur(20px)}.widget strong{font-size:29px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:23px 10px;margin-top:27px;text-align:center}
+.appicon{width:58px;height:58px;border-radius:17px;margin:auto;display:grid;place-items:center;font-size:29px;background:linear-gradient(145deg,#ffffff55,#ffffff12);border:1px solid #ffffff35;box-shadow:0 5px 15px #0003}
+.grid span{display:block;font-size:11px;margin-top:7px}.dock{position:absolute;bottom:25px;left:15px;right:15px;height:83px;border-radius:28px;background:#ffffff30;border:1px solid #ffffff30;backdrop-filter:blur(25px);display:flex;align-items:center;justify-content:space-around}.dock .appicon{width:53px;height:53px}
+#panel{display:none;position:absolute;inset:0;z-index:20;padding:55px 18px 20px;background:#10172bcf;backdrop-filter:blur(35px)}
+.panelgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{min-height:75px;border-radius:20px;background:#ffffff20;padding:14px;border:1px solid #ffffff25}
+.tile button{width:100%;height:100%;background:none;border:0;color:white;font-size:15px;text-align:left}
+#settings{display:none;position:absolute;inset:0;z-index:30;background:#101526;padding:50px 20px;overflow:auto}
+.setting{padding:18px;margin:10px 0;background:#ffffff15;border-radius:16px}button{cursor:pointer}
+.close{position:absolute;right:20px;top:15px;background:#ffffff25;border:0;color:white;border-radius:30px;padding:9px 15px}
+input{max-width:100%}#brightness{width:100%;accent-color:white}
+.bottom{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:120px;height:5px;border-radius:10px;background:white;z-index:40}
+#toast{position:absolute;bottom:105px;left:50%;transform:translateX(-50%);background:#222d;padding:12px 20px;border-radius:20px;display:none;white-space:nowrap;z-index:50}
+.edge{position:fixed;inset:0;pointer-events:none;border:3px solid transparent;animation:neon 5s linear infinite;z-index:60}
+@keyframes neon{0%{border-color:#00eaff}33%{border-color:#ff38c8}66%{border-color:#9b54ff}100%{border-color:#00eaff}}
+#splash{position:fixed;inset:0;z-index:100;background:linear-gradient(145deg,#111c49,#080d20);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s}
+#splash img{width:112px;height:112px;border-radius:27px;box-shadow:0 12px 45px #536cff66}
+#splash strong{font-size:20px;letter-spacing:1px}#splash small{opacity:.65}
+</style>
+</head>
+<body>
+<div id="wallpaper"></div>
+<div id="splash"><img src="./icon.svg" alt="Logo iOS 26"><strong>iOS 26 PRO MAX</strong><small>BY DEVA FANGKY</small></div>
+<div class="edge"></div>
+<div id="app">
+ <div class="status"><span id="statusTime">20:00</span><span>● WiFi　▰ 100%</span></div>
+ <div class="island" id="island">● DEVA FANGKY</div>
+ <section class="lock" id="lock">
+  <div class="date" id="date">Minggu, 6 Desember</div><div class="clock" id="clock">20:00</div>
+  <p>iOS 26 PRO MAX</p><button class="unlock" onclick="unlock()">▲ Buka Kunci</button>
+  <p style="opacity:.6;font-size:12px;margin-top:35px">Ketuk buka kunci untuk masuk</p>
+ </section>
+ <section id="home">
+  <div class="welcome">Halo, Pengguna 👋</div>
+  <div class="widget"><div>📅 HARI INI</div><strong id="widgetTime">20:00</strong><div id="widgetDate"></div><p>Selamat datang di iOS Simulator</p></div>
+  <div class="grid">
+   <div onclick="notify('Telepon dibuka')"><div class="appicon">📞</div><span>Telepon</span></div>
+   <div onclick="notify('Pesan dibuka')"><div class="appicon">💬</div><span>Pesan</span></div>
+   <div onclick="notify('Foto dibuka')"><div class="appicon">🌄</div><span>Foto</span></div>
+   <div onclick="openSettings()"><div class="appicon">⚙️</div><span>Pengaturan</span></div>
+   <div onclick="notify('Kamera dibuka')"><div class="appicon">📷</div><span>Kamera</span></div>
+   <div onclick="notify('Musik dibuka')"><div class="appicon">🎵</div><span>Musik</span></div>
+   <div onclick="notify('Cuaca dibuka')"><div class="appicon">🌤️</div><span>Cuaca</span></div>
+   <div onclick="notify('Browser simulasi')"><div class="appicon">🌐</div><span>Safari</span></div>
+   <div onclick="notify('Kalender dibuka')"><div class="appicon">📅</div><span>Kalender</span></div>
+   <div onclick="notify('Jam dibuka')"><div class="appicon">⏰</div><span>Jam</span></div>
+   <div onclick="notify('Catatan dibuka')"><div class="appicon">📝</div><span>Catatan</span></div>
+   <div onclick="notify('App Store simulasi')"><div class="appicon">🛍️</div><span>App Store</span></div>
+  </div>
+  <div class="dock"><div onclick="notify('Telepon')"><div class="appicon">📞</div></div><div onclick="notify('Pesan')"><div class="appicon">💬</div></div><div onclick="notify('Browser')"><div class="appicon">🌐</div></div><div onclick="notify('Musik')"><div class="appicon">🎵</div></div></div>
+ </section>
+ <section id="panel"><button class="close" onclick="closePanel()">Tutup ✕</button><h2>Control Center</h2>
+  <div class="panelgrid">
+   <div class="tile"><button onclick="toggle(this)">📶 Wi-Fi<br><small>Aktif</small></button></div>
+   <div class="tile"><button onclick="toggle(this)">🔵 Bluetooth<br><small>Aktif</small></button></div>
+   <div class="tile"><button onclick="toggle(this)">✈️ Mode Pesawat<br><small>Mati</small></button></div>
+   <div class="tile"><button onclick="toggle(this)">🌙 Fokus<br><small>Mati</small></button></div>
+   <div class="tile"><button onclick="toggle(this)">🔒 Rotasi<br><small>Aktif</small></button></div>
+   <div class="tile"><button onclick="toggle(this)">🔦 Senter<br><small>Mati</small></button></div>
+  </div>
+  <h3>☀️ Kecerahan</h3><input id="brightness" type="range" min="30" max="100" value="100">
+  <h3>🔊 Volume (simulasi)</h3><input type="range" min="0" max="100" value="70" style="width:100%">
+  <p style="opacity:.6">iOS 26 Pro Max • Deva Fangky</p>
+ </section>
+ <section id="settings"><button class="close" onclick="closeSettings()">Tutup ✕</button><h2>⚙️ Pengaturan</h2>
+  <div class="setting">📱 Umum<br><small>Informasi perangkat simulasi</small></div>
+  <div class="setting">🌄 Ganti Wallpaper<br><br><input type="file" accept="image/*" id="wallInput"></div>
+  <div class="setting">🌙 Mode Tampilan<br><br><button onclick="document.body.style.filter='brightness(.7)'">Gelap</button> <button onclick="document.body.style.filter='brightness(1)'">Normal</button></div>
+  <div class="setting">✨ iOS 26 PRO MAX<br>Developer: Deva Fangky</div>
+  <div class="setting">🔐 Kembali ke Lock Screen<br><br><button onclick="lockScreen()">Kunci Sekarang</button></div>
+ </section>
+ <div id="toast"></div><div class="bottom" onclick="homeAction()"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);let isHome=false,panelOpen=false;
+function updateClock(){const n=new Date(),t=n.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',hour12:false});$('clock').textContent=t;$('statusTime').textContent=t;$('widgetTime').textContent=t;$('date').textContent=n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});$('widgetDate').textContent=n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
+updateClock();setInterval(updateClock,1000);
+setTimeout(()=>{$('splash').style.opacity='0';setTimeout(()=>$('splash').remove(),550)},1700);
+function unlock(){isHome=true;$('lock').style.display='none';$('home').style.display='block';$('island').textContent='● DEVA';notify('Selamat datang di iOS 26!')}
+function lockScreen(){closeSettings();closePanel();isHome=false;$('home').style.display='none';$('lock').style.display='block'}
+function homeAction(){if(panelOpen){closePanel();return}if($('settings').style.display==='block'){closeSettings();return}if(isHome)lockScreen()}
+function toggle(b){const s=b.querySelector('small'),a=s.textContent==='Aktif';s.textContent=a?'Mati':'Aktif';b.style.opacity=a?'.5':'1'}
+function openSettings(){$('settings').style.display='block'}function closeSettings(){$('settings').style.display='none'}
+function closePanel(){$('panel').style.display='none';panelOpen=false}
+function notify(m){$('toast').textContent=m;$('toast').style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').style.display='none',2200)}
+$('brightness').addEventListener('input',e=>{$('app').style.filter=`brightness(${e.target.value/100})`});
+$('wallInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){notify('Pilih file gambar');return}const r=new FileReader();r.onload=()=>{$('wallpaper').style.backgroundImage=`url("${r.result}")`;notify('Wallpaper berhasil diganti!')};r.readAsDataURL(f)});
+let startY=0;document.addEventListener('touchstart',e=>{startY=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{const endY=e.changedTouches[0].clientY;if(startY<45&&endY-startY>70){$('panel').style.display='block';panelOpen=true}},{passive:true});
+$('island').addEventListener('click',()=>notify('Dynamic Island • Deva Fangky'));
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+ navigator.serviceWorker.register("./sw.js").catch(err=>console.log("SW:",err));
+}
+</script>
+</body></html>
