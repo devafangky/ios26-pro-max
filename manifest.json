@@ -1,0 +1,14 @@
+{
+  "name": "iOS 26 PRO MAX",
+  "short_name": "iOS 26",
+  "description": "iOS Simulator by Deva Fangky",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080d20",
+  "theme_color": "#4264ff",
+  "icons": [
+    {"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
+  ]
+}
